@@ -1,0 +1,60 @@
+server:
+  port: 8070
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: CRM Tech
+  datasource:
+    url: jdbc:mysql://localhost:3306/crm_tech?useUnicode=true&useJDBCCompliantTimezoneShift=true&createDatabaseIfNotExist=true&useLegacyDatetimeCode=false&serverTimezone=UTC&sessionVariables=sql_mode='NO_ENGINE_SUBSTITUTION'&jdbcCompliantTruncation=false
+    username: root
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  http:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: crm.tech2025@gmail.com
+    password: bgfo tcxa lyix obrh
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          ssl:
+            trust: smtp.gmail.com
+
+springdoc:
+  packagesToScan: com.dev.crm.web.rest
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+application:
+  security:
+    jwt:
+      secret-key: 404E635266556A586E3272357538782F413F4428472B4B62506453675665689
+      expiration : 86400000
+
+stripe:
+  public-key: ${STRIPE_PUBLIC_KEY:}
+  secret-key: ${STRIPE_SECRET_KEY:}
